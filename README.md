@@ -1,5 +1,8 @@
 # Bifröst GUI — ricetta per costruire un hub locale multi-motore
 
+**Versione guida:** `1.1.0` · vedi [`VERSION`](VERSION) e [`CHANGELOG.md`](CHANGELOG.md). Allineata a Bifröst `UI_REV = 2026-12-21.1000-mgroups-collapse-total`.
+**Aggiornamenti:** chi ha già costruito la GUI segue [`docs/08-aggiornamenti.md`](docs/08-aggiornamenti.md).
+
 **A cosa serve questo repository.** È il manuale di costruzione di **Bifröst**, la dashboard web locale con cui gestiamo più motori di inferenza LLM (Basalt, llama.cpp, Strata) da un'unica interfaccia: catalogo modelli raggruppato per famiglia, avvio/arresto del motore, contesto e KV cache per modello, modalità di thinking, telemetria (VRAM, RAM, throughput, richiesta in corso) e log dal vivo.
 
 È pensato per essere **passato a un agente** (per esempio l'agente di Giovanni): contiene specifiche, contratti API, comportamento atteso dell'interfaccia, trappole già pagate e una checklist di collaudo. Con questi documenti un agente può costruire una GUI equivalente per il proprio parco modelli/hardware.
@@ -17,7 +20,10 @@
 | [`docs/05-checklist-collaudo.md`](docs/05-checklist-collaudo.md) | Criteri di accettazione e test manuali/automatici |
 | [`docs/06-trappole.md`](docs/06-trappole.md) | Lezioni imparate: errori tipici e come evitarli |
 | [`docs/07-prompt-agente.md`](docs/07-prompt-agente.md) | Prompt pronto da consegnare all'agente che deve costruire la GUI |
+| [`docs/08-aggiornamenti.md`](docs/08-aggiornamenti.md) | Versionamento (SemVer), prompt «Aggiornamento Bifröst» per l'agente, regole di mantenimento del repo |
 | [`examples/catalog.example.json`](examples/catalog.example.json) | Catalogo di esempio (percorsi segnaposto, nessun dato personale) |
+| [`CHANGELOG.md`](CHANGELOG.md) | Storia delle versioni della guida e impatto sull'implementazione locale |
+| [`VERSION`](VERSION) | Versione corrente della guida (`X.Y.Z`) |
 
 ## Percorso di lettura consigliato per l'agente
 
