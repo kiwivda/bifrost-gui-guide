@@ -67,6 +67,15 @@ Regola: **nessuna modifica silenziosa**. Quando si modifica Bifröst (`hub.py`, 
 
 ## 8.4 Stato attuale
 
-- Versione guida: **1.1.0** (`VERSION`).
+- Versione guida: **1.2.0** (`VERSION`).
 - Allineata a Bifröst `UI_REV = 2026-12-21.1000-mgroups-collapse-total` (hub multi-motore Basalt/llama.cpp/Strata, gruppi famiglia collassabili con totali).
 - Prossimo passo: a ogni miglioramento reale del hub si applica il flusso §8.3; chi ha già la GUI usa il prompt §8.2.
+
+## 8.5 Skill per l'agente (aggiunta/rimozione modelli)
+
+Le procedure operative che non stanno bene in una specifica (checklist da eseguire quando si tocca il catalogo) vivono nella cartella [`skills/`](../skills/README.md):
+
+- `skills/bifrost-model-onboarding/SKILL.md` — quando l'agente **aggiunge, sostituisce o rimuove un modello**: tutti i campi da toccare, verifica motore e verifica finale, pulizia in rimozione, trappole.
+- È in formato Hermes (`SKILL.md` con frontmatter `name`/`description`), ma il corpo è autosufficiente e leggibile da qualunque agente.
+- **Come passarla**: (A) copiare la cartella nella directory delle skill del profilo Hermes dell'agente (e chiedergli di caricarla quando modifica il catalogo); (B) incollargli il prompt in `skills/README.md` con il link al file; (C) passargli direttamente il file.
+- **Aggiornamenti**: le skill sono versionate con la guida (stesso `VERSION`/`CHANGELOG`); l'agente che si riallinea legge i delta come in §8.2. Quando cambia la procedura di onboarding (nuovi campi, motori, trappole) si aggiorna `skills/bifrost-model-onboarding/SKILL.md` e si bumpa la guida.

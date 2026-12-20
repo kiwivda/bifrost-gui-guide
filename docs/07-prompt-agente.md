@@ -28,6 +28,7 @@ Un'applicazione locale con due file principali:
 - `docs/04-ui-spec.md` (specifica della UI)
 - `docs/05-checklist-collaudo.md` (criteri di accettazione)
 - `docs/06-trappole.md` (da rileggere prima di dichiarare finito)
+- `skills/bifrost-model-onboarding/SKILL.md` (procedura obbligatoria per aggiungere/rimuovere modelli: da caricare come skill o leggere come documento)
 
 ### Vincoli non negoziabili
 - Solo stdlib Python; nessuna dipendenza JS; nessuna build step.
