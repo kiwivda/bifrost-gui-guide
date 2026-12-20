@@ -1,0 +1,106 @@
+{
+  "_comment": "Esempio di catalogo modelli (sanitizzato). I percorsi sono segnaposto: sostituirli con quelli reali o usare le variabili MODELS_ROOT / ENGINES_ROOT. Non contiene dati personali.",
+  "env": {
+    "DASH_PORT": 8098,
+    "MODEL_PORT": 8088,
+    "MODELS_ROOT": "<MODELS_ROOT>",
+    "ENGINES_ROOT": "<ENGINES_ROOT>"
+  },
+  "models": [
+    {
+      "id": "model-a-basalt",
+      "engine": "basalt",
+      "name": "Model A 35B-A3B",
+      "family": "Model A · 35B-A3B MoE",
+      "tag": "standard",
+      "sub": "NVFP4 · DSpark + vision · effort xhigh",
+      "weights_by": "Base model · pack <pack author>",
+      "alias": "model-a-basalt",
+      "file": "<MODELS_ROOT>/model-a/pack.basalt",
+      "mmproj": null,
+      "kv": "int8",
+      "ctx_allowed": [32768, 131072, 262144, 524288, 1048576],
+      "ctx_default": 262144,
+      "args": ["--vram-reserve-mib", "5200", "--vision", "dynamic"],
+      "kvtext": "KV int8",
+      "ramtext": "≈41,7 GB · pack <pack author>",
+      "accent": "violet"
+    },
+    {
+      "id": "model-a-abliterated",
+      "engine": "basalt",
+      "name": "Model A 35B-A3B abliterated",
+      "family": "Model A · 35B-A3B MoE",
+      "tag": "abliterated",
+      "sub": "NVFP4 · DSpark + vision · effort xhigh",
+      "weights_by": "<abliteration author>",
+      "alias": "model-a-abliterated",
+      "file": "<MODELS_ROOT>/model-a-abl/pack.basalt",
+      "mmproj": null,
+      "kv": "int8",
+      "ctx_allowed": [32768, 131072, 262144, 524288, 1048576],
+      "ctx_default": 262144,
+      "args": ["--vram-reserve-mib", "5200", "--vision", "dynamic"],
+      "kvtext": "KV int8",
+      "ramtext": "≈41,7 GB · <abliteration author>",
+      "accent": "violet"
+    },
+    {
+      "id": "model-b-gguf",
+      "engine": "llama",
+      "name": "Model B 95B-A7B",
+      "family": "Model B · 95B-A7B MoE",
+      "tag": "standard",
+      "sub": "GGUF IQ3_M · vision BF16 · llama.cpp",
+      "weights_by": "<quantizer>",
+      "alias": "model-b-gguf",
+      "file": "<MODELS_ROOT>/model-b/model-b-IQ3_M.gguf",
+      "mmproj": "<MODELS_ROOT>/model-b/mmproj-model-b-BF16.gguf",
+      "kv": null,
+      "ctx_allowed": [32768, 65536, 131072, 262144],
+      "ctx_default": 32768,
+      "args": ["--jinja", "-lm", "none", "--parallel", "1", "-ctk", "q8_0", "-ctv", "q8_0"],
+      "kvtext": "KV q8_0 · GGUF",
+      "ramtext": "≈48,5 GB + mmproj 3,4 GB",
+      "accent": "sky"
+    },
+    {
+      "id": "model-b-gguf-small",
+      "engine": "llama",
+      "name": "Model B UD-IQ2_XXS",
+      "family": "Model B · 95B-A7B MoE",
+      "tag": "standard",
+      "sub": "GGUF UD-IQ2_XXS · vision BF16 · llama.cpp",
+      "weights_by": "<quantizer>",
+      "alias": "model-b-gguf-small",
+      "file": "<MODELS_ROOT>/model-b/model-b-UD-IQ2_XXS.gguf",
+      "mmproj": "<MODELS_ROOT>/model-b/mmproj-model-b-BF16.gguf",
+      "kv": null,
+      "ctx_allowed": [32768, 65536, 131072, 262144, 524288, 1048576],
+      "ctx_default": 32768,
+      "args": ["--jinja", "-lm", "none", "--parallel", "1", "-ctk", "q8_0", "-ctv", "q8_0"],
+      "kvtext": "KV q8_0 · GGUF 2-bit",
+      "ramtext": "≈31,7 GB + mmproj 3,4 GB",
+      "accent": "sky"
+    }
+  ],
+  "engines_example": {
+    "basalt": {
+      "name": "Basalt",
+      "exe_rel": "bin/basalt.exe",
+      "dirs": ["<ENGINES_ROOT>/basalt-0.10.0", "<ENGINES_ROOT>/basalt-0.9.0"]
+    },
+    "llama": {
+      "name": "llama.cpp",
+      "exe_rel": "llama-server.exe",
+      "dirs": ["<ENGINES_ROOT>/llama-b13526", "<ENGINES_ROOT>/llama-b13504"]
+    }
+  },
+  "state_files": {
+    "hub_state.json": "{pid, ctx, model_id, engine, started, cmd}",
+    "hub_ctx.json": "{<model-id>: <tokens>}",
+    "hub_kv.json": "{<model-id>: {k, v} | {kv}}",
+    "hub_think.json": "{<model-id>: auto|low|high|max}",
+    "hub.log": "log del motore attivo (troncato a ogni start)"
+  }
+}
