@@ -45,7 +45,7 @@ Regole:
 
 ```python
 ENGINES = {
-  "basalt": {"name": "Basalt",     "exe_rel": "bin/basalt.exe",   "dirs": [<ENGINES_ROOT>/basalt-0.10.0, <ENGINES_ROOT>/basalt-0.9.0]},
+  "basalt": {"name": "Basalt",     "exe_rel": "bin/basalt.exe",   "dirs": [<ENGINES_ROOT>/basalt-0.11.0, <ENGINES_ROOT>/basalt-0.10.0, <ENGINES_ROOT>/basalt-0.9.0]},
   "llama":  {"name": "llama.cpp",  "exe_rel": "llama-server.exe", "dirs": [<ENGINES_ROOT>/llama-b13526, <ENGINES_ROOT>/llama-b13504]},
   "strata": {"name": "Strata",     "exe_rel": "strata.cmd",       "dirs": [<STRATA_DIR>/control/bin]},
 }
@@ -54,6 +54,9 @@ ENGINES = {
 - `dirs` in ordine di preferenza: si sceglie la prima cartella che contiene `exe_rel`; altrimenti la prima.
 - `engine_version(eng)` prova a ricavare la versione (es. `llama-server --version`, nome cartella, `package.json`), usata nell'etichetta `"llama.cpp b13526"` e in `/api/status`.
 - Aggiungere un motore = aggiungere una voce qui + un ramo in `build_cmd`, `probe_server` e nei parser di log/attività.
+- **Versioni di riferimento verificate (dicembre 2026):** Basalt **0.11.0** in testa a `dirs` (0.10.0 come fallback), llama.cpp **b13526** (b13504 fallback), Strata **0.2.40** (Control 0.1.92, engine 0.1.91, engine separato `strata-glimmer 0.1.91`). La versione di Strata si legge dal Control più recente (`components/control/<ver>/strata_cli/__init__.py` / `strata --version`), non dall'app desktop.
+- **Basalt 0.11.0 — flag nuovi da conoscere (non di default):** `--spec 32` per Qwen4-35B (drafter più lungo; guadagno modesto sul fixture generico, +3% decode, verificare acceptance/JSON), `--kv-disk <DIR>` con `--kv-resident N` (KV INT8 su file invece che RAM pinned; una sola conversazione; con `--spec 32` e ctx 131072 il minimo è 65792, altrimenti errore `requires >=65792 for this run's verify windows`; il parking conversazione non è supportato). Tenere questi flag fuori dal default del catalogo salvo necessità documentata.
+- **Strata 0.2.40 — famiglia `glimmer` (Muse Glimmer 1.5 30B):** `strata launch --family glimmer --model GSQ-RCO-IQ2_XS` (nomi completi con prefisso `GSQ-RCO-`: IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S, più NVFP4, UD-*, Q8_0, BF16); contesto fino a 1M; `--vision gpu|cpu|off`; l'update richiede **due passate** di `strata update --yes` (senza `--quiet`). Per questa famiglia l'engine scarica a parte `strata-glimmer`; se il downloader non risolve il dominio HF, pre-scaricare modello + mmproj + dflash nella cartella modelli Strata e rilanciare.
 
 ## 3.3 Comandi di avvio (riferimento; adattare alla propria versione)
 
@@ -77,10 +80,10 @@ llama-server.exe -m <file.gguf> [--mmproj <mmproj.gguf>]
 ```
 strata.cmd launch --family <famiglia> --model <sotto-modello>
   --context <32k|64k|128k|256k|512k|1m> --tune skip --access local
-  --port <MODEL_PORT> --vision cpu --no-tui --yes [args] --restart
+  --port <MODEL_PORT> --vision <gpu|cpu|off> --no-tui --yes [args] --restart
 ```
 
-Note: gli esempi sono indicativi. La versione esatta dei flag dipende dalla build installata: leggere `--help` al momento dell'integrazione e scrivere i flag nel catalogo, non nel codice dell'interfaccia.
+Note: gli esempi sono indicativi. La versione esatta dei flag dipende dalla build installata: leggere `--help` al momento dell'integrazione e scrivere i flag nel catalogo, non nel codice dell'interfaccia. Per Strata `--vision` va scelto per modello (`cpu` per Mistral/nemochonk, `gpu` per `strata-glimmer` su GPU con ≥24 GB VRAM): se si aggiunge un modello glimmer al catalogo, esporre il valore per-modello invece di cablare `cpu` in `build_cmd`.
 
 ## 3.4 KV cache e thinking per modello
 

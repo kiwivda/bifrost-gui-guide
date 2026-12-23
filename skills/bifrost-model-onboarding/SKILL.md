@@ -1,7 +1,7 @@
 ---
 name: bifrost-model-onboarding
 description: Use when adding or removing a model in Bifröst.
-version: 1.0.0
+version: 1.1.0
 license: MIT
 platforms: [windows, linux, macos]
 metadata:
@@ -98,3 +98,4 @@ Riprendere lo schema di `docs/03-catalogo-motori.md` §3.1. Campi obbligatori:
 - Nella UI, la lista viene ri-renderizzata ogni 1,5 s: se si aggiungono campi/modelli, non registrare listener sui singoli nodi (delega sul contenitore) e non tenere stato nel DOM.
 - Un file a metà download esiste già (`os.path.isfile` vero): prima di aggiungere la voce al catalogo verificare la dimensione attesa e l'esito del download.
 - In caso di rinomina di un modello già in uso: aggiornare anche i riferimenti nei file di stato e i testi di UI/alias, altrimenti lo storico punta a un id inesistente.
+- **Upgrade del motore**: nuova build Basalt (es. 0.11.0) = nuova cartella in `engines/` con le 3 DLL CUDA nella `bin/` e `.venv` (`uv sync --frozen`), poi nuova dir **in testa** a `ENGINES['basalt']['dirs']` tenendo la precedente come fallback; riavviare l'hub e verificare `engine_label` in `/api/status`. Strata: `strata update --yes` in **due passate** (mai `--quiet`), verifica `strata --version`; `strata-glimmer` è un engine separato scaricato al primo lancio (se il downloader non risolve HF, pre-scaricare modello + mmproj + dflash con curl DoH nella cartella `<data_dir>/models/glimmer`).

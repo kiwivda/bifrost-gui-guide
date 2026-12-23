@@ -1,6 +1,6 @@
 # Bifröst GUI — ricetta per costruire un hub locale multi-motore
 
-**Versione guida:** `1.2.0` · vedi [`VERSION`](VERSION) e [`CHANGELOG.md`](CHANGELOG.md). Allineata a Bifröst `UI_REV = 2026-12-21.1000-mgroups-collapse-total`.
+**Versione guida:** `1.3.0` · vedi [`VERSION`](VERSION) e [`CHANGELOG.md`](CHANGELOG.md). Allineata a Bifröst `UI_REV = 2026-12-21.1000-mgroups-collapse-total` · motori di riferimento Basalt 0.11.0, llama.cpp b13526, Strata 0.2.40.
 **Aggiornamenti:** chi ha già costruito la GUI segue [`docs/08-aggiornamenti.md`](docs/08-aggiornamenti.md).
 
 **A cosa serve questo repository.** È il manuale di costruzione di **Bifröst**, la dashboard web locale con cui gestiamo più motori di inferenza LLM (Basalt, llama.cpp, Strata) da un'unica interfaccia: catalogo modelli raggruppato per famiglia, avvio/arresto del motore, contesto e KV cache per modello, modalità di thinking, telemetria (VRAM, RAM, throughput, richiesta in corso) e log dal vivo.

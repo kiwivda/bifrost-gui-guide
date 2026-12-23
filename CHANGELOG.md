@@ -3,6 +3,24 @@
 Formato: [Semantic Versioning](https://semver.org/lang/it/). La versione corrente è in [`VERSION`](VERSION).
 Ogni voce dice **cosa cambia** e **cosa deve fare l'agente** che ha già costruito la propria GUI.
 
+## [1.3.0] — 2026-12-23
+
+### Aggiunto
+- `docs/03-catalogo-motori.md`: versioni di riferimento verificate (Basalt 0.11.0 in testa a `ENGINES['basalt']['dirs']`, llama.cpp b13526, Strata 0.2.40 / Control 0.1.92 / engine 0.1.91 + `strata-glimmer 0.1.91`), flag opt-in Basalt 0.11 (`--spec 32`, `--kv-disk` + `--kv-resident`), famiglia Strata `glimmer` (`GSQ-RCO-*`, contesto 1M, `--vision gpu|cpu|off`) e nota per-modello sulla vision Strata.
+- `docs/06-trappole.md` §6.7: aggiornamento motori — nuova build Basalt (zip + DLL CUDA + venv, dir in testa, fallback), vincoli `--spec`/`--kv-disk`, `strata update` in due passate senza `--quiet`, `strata-glimmer` separato con download DoH di riserva, warning vision fuorviante, VRAM con KV fp16 a 256K.
+- `skills/bifrost-model-onboarding/SKILL.md`: trappola “upgrade motore” (nuova dir engine, doppia passata Strata, engine glimmer).
+
+### Impatto sull'implementazione locale
+Nessun cambio obbligatorio di API o UI. Chi ha una build Basalt precedente può aggiungere `basalt-0.11.0` in testa a `dirs` mantenendo la vecchia come fallback; chi usa Strata deve aspettarsi due passate di update e un engine separato per la famiglia `glimmer`. I flag `--spec 32` e `--kv-disk` restano opt-in e non vanno messi di default nel catalogo.
+
+### Azione richiesta
+- Aggiornare il proprio `GUIDE_VERSION` a `1.3.0`.
+- Rileggere `docs/03` §3.2–3.3 e `docs/06` §6.7 se si aggiornano i motori.
+- Nessuna modifica UI richiesta: `UI_REV` invariato.
+
+### UI_REV di riferimento
+`2026-12-21.1000-mgroups-collapse-total`
+
 ## [1.2.0] — 2026-12-20
 
 ### Aggiunto
