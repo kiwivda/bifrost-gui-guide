@@ -47,9 +47,9 @@ Base: `http://127.0.0.1:8098` (`DASH_PORT`).
   "gpu": {"used_mib": 21574.0, "total_mib": 32607.0, "used": 22513975296, "total": 34190917632, "util": 3.0, "temp": 45.0, "power": 60.0, "plimit": 600.0},
   "ram": {"total": 68578459648, "avail": 8216588288, "used": 60361871360, "load": 88},
   "engines": {
-    "basalt": {"name": "Basalt", "version": "0.10.0", "exe": "<ENGINES_ROOT>/.../basalt.exe", "exists": true},
-    "llama":  {"name": "llama.cpp", "version": "b13526", "exe": ".../llama-server.exe", "exists": true},
-    "strata": {"name": "Strata", "version": "0.2.35", "exe": ".../strata.cmd", "exists": true}
+    "basalt": {"name": "Basalt", "version": "0.11.0", "exe": "<ENGINES_ROOT>/.../basalt.exe", "exists": true},
+    "llama":  {"name": "llama.cpp", "version": "b13759", "exe": ".../llama-server.exe", "exists": true},
+    "strata": {"name": "Strata", "version": "0.2.44", "exe": ".../strata.cmd", "exists": true}
   }
 }
 ```

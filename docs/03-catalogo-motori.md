@@ -46,15 +46,15 @@ Regole:
 ```python
 ENGINES = {
   "basalt": {"name": "Basalt",     "exe_rel": "bin/basalt.exe",   "dirs": [<ENGINES_ROOT>/basalt-0.11.0, <ENGINES_ROOT>/basalt-0.10.0, <ENGINES_ROOT>/basalt-0.9.0]},
-  "llama":  {"name": "llama.cpp",  "exe_rel": "llama-server.exe", "dirs": [<ENGINES_ROOT>/llama-b13526, <ENGINES_ROOT>/llama-b13504]},
+  "llama":  {"name": "llama.cpp",  "exe_rel": "llama-server.exe", "dirs": [<ENGINES_ROOT>/llama-b13759, <ENGINES_ROOT>/llama-b13526, <ENGINES_ROOT>/llama-b13504]},
   "strata": {"name": "Strata",     "exe_rel": "strata.cmd",       "dirs": [<STRATA_DIR>/control/bin]},
 }
 ```
 
 - `dirs` in ordine di preferenza: si sceglie la prima cartella che contiene `exe_rel`; altrimenti la prima.
-- `engine_version(eng)` prova a ricavare la versione (es. `llama-server --version`, nome cartella, `package.json`), usata nell'etichetta `"llama.cpp b13526"` e in `/api/status`.
+- `engine_version(eng)` prova a ricavare la versione (es. `llama-server --version`, nome cartella, `package.json`), usata nell'etichetta `"llama.cpp b13759"` e in `/api/status`.
 - Aggiungere un motore = aggiungere una voce qui + un ramo in `build_cmd`, `probe_server` e nei parser di log/attività.
-- **Versioni di riferimento verificate (dicembre 2026):** Basalt **0.11.0** in testa a `dirs` (0.10.0 come fallback), llama.cpp **b13526** (b13504 fallback), Strata **0.2.40** (Control 0.1.92, engine 0.1.91, engine separato `strata-glimmer 0.1.91`). La versione di Strata si legge dal Control più recente (`components/control/<ver>/strata_cli/__init__.py` / `strata --version`), non dall'app desktop.
+- **Versioni di riferimento verificate (dicembre 2026):** Basalt **0.11.0** in testa a `dirs` (0.10.0 come fallback), llama.cpp **b13759** (b13526/b13504 fallback; zip piatto `llama-b<NNNNN>-bin-win-cuda-13.5-x64.zip` + 3 DLL CUDA 13 copiate dalla build precedente), Strata **0.2.44** (Control 0.1.96, engine NemoChonk 0.1.96 con DMTP-5 di default; engine 0.1.94 per Qwen4/Glimmer). La versione di Strata si legge dal Control più recente (`components/control/<ver>/strata_cli/__init__.py` / `strata --version`), non dall'app desktop.
 - **Basalt 0.11.0 — flag nuovi da conoscere (non di default):** `--spec 32` per Qwen4-35B (drafter più lungo; guadagno modesto sul fixture generico, +3% decode, verificare acceptance/JSON), `--kv-disk <DIR>` con `--kv-resident N` (KV INT8 su file invece che RAM pinned; una sola conversazione; con `--spec 32` e ctx 131072 il minimo è 65792, altrimenti errore `requires >=65792 for this run's verify windows`; il parking conversazione non è supportato). Tenere questi flag fuori dal default del catalogo salvo necessità documentata.
 - **Strata 0.2.40 — famiglia `glimmer` (Muse Glimmer 1.5 30B):** `strata launch --family glimmer --model GSQ-RCO-IQ2_XS` (nomi completi con prefisso `GSQ-RCO-`: IQ2_XS, IQ2_S, IQ3_XXS, IQ3_S, più NVFP4, UD-*, Q8_0, BF16); contesto fino a 1M; `--vision gpu|cpu|off`; l'update richiede **due passate** di `strata update --yes` (senza `--quiet`). Per questa famiglia l'engine scarica a parte `strata-glimmer`; se il downloader non risolve il dominio HF, pre-scaricare modello + mmproj + dflash nella cartella modelli Strata e rilanciare.
 

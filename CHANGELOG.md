@@ -3,6 +3,24 @@
 Formato: [Semantic Versioning](https://semver.org/lang/it/). La versione corrente è in [`VERSION`](VERSION).
 Ogni voce dice **cosa cambia** e **cosa deve fare l'agente** che ha già costruito la propria GUI.
 
+## [1.3.1] — 2026-12-28
+
+### Aggiornato
+- `docs/03-catalogo-motori.md`: versioni di riferimento verificate — Basalt **0.11.0**, llama.cpp **b13759** (b13526/b13504 come fallback; asset `llama-b<NNNNN>-bin-win-cuda-13.5-x64.zip` piatto + 3 DLL CUDA copiate dalla build precedente), Strata **0.2.44** (Control 0.1.96, engine NemoChonk 0.1.96 con DMTP-5 di default; engine 0.1.94 per Qwen4/Glimmer).
+- `docs/02-api.md`: esempio `/api/status.engines` allineato alle versioni correnti.
+- `docs/08-aggiornamenti.md`: stato attuale guida `1.3.1` e motori di riferimento.
+- `skills/bifrost-model-onboarding/SKILL.md`: nota aggiornamento llama.cpp (zip piatto + copia DLL CUDA) e Strata (due passate).
+
+### Impatto sull'implementazione locale
+Nessun cambio obbligatorio di API o UI. Chi aggiorna llama.cpp aggiunge `llama-b13759` in testa a `ENGINES['llama']['dirs']` copiando le 3 DLL CUDA 13 dalla cartella precedente; chi aggiorna Strata esegue `strata update --yes` (senza `--quiet`, eventualmente due passate) e verifica `strata --version`.
+
+### Azione richiesta
+- Aggiornare il proprio `GUIDE_VERSION` a `1.3.1`.
+- Nessuna modifica UI richiesta: `UI_REV` invariato.
+
+### UI_REV di riferimento
+`2026-12-21.1000-mgroups-collapse-total`
+
 ## [1.3.0] — 2026-12-23
 
 ### Aggiunto
