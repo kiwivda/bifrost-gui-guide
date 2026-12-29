@@ -3,6 +3,25 @@
 Formato: [Semantic Versioning](https://semver.org/lang/it/). La versione corrente è in [`VERSION`](VERSION).
 Ogni voce dice **cosa cambia** e **cosa deve fare l'agente** che ha già costruito la propria GUI.
 
+## [1.3.2] — 2026-12-29
+
+### Aggiornato
+- `docs/03-catalogo-motori.md`: versioni di riferimento — Basalt **0.12.0** (zip `basalt-v0.12.0-windows-x64.zip`, 3 DLL CUDA 13 copiate da 0.11.0, `.venv` con `uv sync --frozen`), llama.cpp **b13805**, Strata **0.2.45** (Control/engine 0.1.97 per NemoChonk, Qwen4 e Muse-Glimmer).
+- `docs/02-api.md`: esempio `/api/status.engines` aggiornato.
+- `docs/08-aggiornamenti.md`: stato attuale guida `1.3.2`.
+- `skills/bifrost-model-onboarding/SKILL.md`: nota upgrade Basalt 0.12 (nuova dir `basalt-0.12.0` in testa, `uv sync --frozen`).
+
+### Impatto sull'implementazione locale
+Nessun cambio obbligatorio di API o UI. Basalt 0.12.0 aggiunge la nuova dir in testa a `ENGINES['basalt']['dirs']` lasciando 0.11.0/0.10.0/0.9.0 come fallback; llama.cpp b13805 in testa a `ENGINES['llama']['dirs']`; Strata 0.2.45 via `strata update --yes`.
+Nota misurata: su `strata-mistral` (NemoChonk Compact 2,92 bpw, 256K) Strata 0.2.45 è risultata molto più lenta di 0.2.44 in questo ambiente (decode 59–65 tok/s vs 193; prefill 24K 1.045–2.745 vs 10.094 tok/s; AIME 20/20 ma 101,5 s vs 39,7 s). Valutare `strata components rollback` se si usa quel pack.
+
+### Azione richiesta
+- Aggiornare il proprio `GUIDE_VERSION` a `1.3.2`.
+- Nessuna modifica UI richiesta: `UI_REV` invariato.
+
+### UI_REV di riferimento
+`2026-12-21.1000-mgroups-collapse-total`
+
 ## [1.3.1] — 2026-12-28
 
 ### Aggiornato
