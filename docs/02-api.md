@@ -48,8 +48,8 @@ Base: `http://127.0.0.1:8098` (`DASH_PORT`).
   "ram": {"total": 68578459648, "avail": 8216588288, "used": 60361871360, "load": 88},
   "engines": {
     "basalt": {"name": "Basalt", "version": "0.12.0", "exe": "<ENGINES_ROOT>/.../basalt.exe", "exists": true},
-    "llama":  {"name": "llama.cpp", "version": "b13805", "exe": ".../llama-server.exe", "exists": true},
-    "strata": {"name": "Strata", "version": "0.2.45", "exe": ".../strata.cmd", "exists": true}
+    "llama":  {"name": "llama.cpp", "version": "b13833", "exe": ".../llama-server.exe", "exists": true},
+    "strata": {"name": "Strata", "version": "0.2.47", "exe": ".../strata.cmd", "exists": true}
   }
 }
 ```

@@ -3,6 +3,24 @@
 Formato: [Semantic Versioning](https://semver.org/lang/it/). La versione corrente è in [`VERSION`](VERSION).
 Ogni voce dice **cosa cambia** e **cosa deve fare l'agente** che ha già costruito la propria GUI.
 
+## [1.3.3] — 2026-12-30
+
+### Aggiornato
+- `docs/03-catalogo-motori.md`: versioni di riferimento — Basalt **0.12.0** (invariato), llama.cpp **b13833** (b13836 pubblicata con 1 solo asset, senza zip Windows CUDA: non usabile), Strata **0.2.47** (Control/engine 0.1.99).
+- `docs/02-api.md`: esempio `/api/status.engines` aggiornato.
+- `docs/08-aggiornamenti.md`: stato attuale guida `1.3.3`.
+
+### Impatto sull'implementazione locale
+Nessun cambio obbligatorio di API o UI. `ENGINES['llama']['dirs']` con `llama-b13833` in testa; Strata via `strata update --yes`.
+Nota misurata: su `strata-mistral` (NemoChonk Compact 2,92 bpw, 256K) Strata 0.2.47 peggiora ancora (AIME 20/20 ma 136,8 s, decode 47,9 tok/s, prefill 24K 82,2 tok/s) rispetto a 0.2.45 (77,1 s / 102,7 / 734) e 0.2.44 (39,7 s / 193 / 10.094). Per questo pack conviene `strata components rollback` a 0.2.44.
+
+### Azione richiesta
+- Aggiornare il proprio `GUIDE_VERSION` a `1.3.3`.
+- Nessuna modifica UI richiesta: `UI_REV` invariato.
+
+### UI_REV di riferimento
+`2026-12-21.1000-mgroups-collapse-total`
+
 ## [1.3.2] — 2026-12-29
 
 ### Aggiornato

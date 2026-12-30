@@ -67,8 +67,8 @@ Regola: **nessuna modifica silenziosa**. Quando si modifica Bifröst (`hub.py`, 
 
 ## 8.4 Stato attuale
 
-- Versione guida: **1.3.2** (`VERSION`).
-- Allineata a Bifröst `UI_REV = 2026-12-21.1000-mgroups-collapse-total` (hub multi-motore Basalt/llama.cpp/Strata, gruppi famiglia collassabili con totali); motori di riferimento Basalt 0.12.0, llama.cpp b13805, Strata 0.2.45.
+- Versione guida: **1.3.3** (`VERSION`).
+- Allineata a Bifröst `UI_REV = 2026-12-21.1000-mgroups-collapse-total` (hub multi-motore Basalt/llama.cpp/Strata, gruppi famiglia collassabili con totali); motori di riferimento Basalt 0.12.0, llama.cpp b13833, Strata 0.2.47.
 - Prossimo passo: a ogni miglioramento reale del hub si applica il flusso §8.3; chi ha già la GUI usa il prompt §8.2.
 
 ## 8.5 Skill per l'agente (aggiunta/rimozione modelli)
